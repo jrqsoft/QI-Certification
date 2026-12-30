@@ -1,4 +1,4 @@
-![QI Certification](banner-qi-certification.webp)
+![QI Certification](img/banner-qi-certification.webp)
 
 # QI Certification
 
