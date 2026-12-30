@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QI Certification</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b1220;
+      color: #e8eefc;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      background: #141e33;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 760px;
+      margin: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .topo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .topo img {
+      width: 76px;
+      height: auto;
+      border-radius: 18px;
+    }
+    .topo h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b7c8eb;
+      margin-top: 10px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1px solid #2b3a59;
+      background: #0f1729;
+      color: #e8eefc;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    button {
+      background: #1e88e5;
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover { background: #1976d2; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary { background: #263554; }
+    .btn-secondary:hover { background: #31446b; }
+    .btn-certify { background: #2e7d32; }
+    .btn-certify:hover { background: #256628; }
+    .btn-revoke { background: #c62828; }
+    .btn-revoke:hover { background: #a32020; }
+    .lang {
+      width: auto;
+      padding: 8px 14px;
+      margin: 0;
+      font-size: 13px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .actions { grid-template-columns: 1fr; }
+    }
+    #editor {
+      display: none;
+      padding: 12px;
+      background: #0d1526;
+      border: 1px solid #24324d;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+    .hist-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .output-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #0a101d;
+      border: 1px solid #24324d;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 280px;
+      overflow: auto;
+    }
+    .download-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #8fa5d1;
+      margin: 4px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="topo">
+      <img src="data:image/webp;base64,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" alt="QI Certification logo">
+      <h1>QI Certification</h1>
+    </header>
+
+    <div class="bar">
+      <button type="button" class="lang" id="btnLang">EN / PT</button>
+      <span class="hint" id="intro"></span>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="area" id="lblArea"></label>
+        <select id="area"></select>
+      </div>
+      <div>
+        <label for="subarea" id="lblSubarea"></label>
+        <select id="subarea"></select>
+      </div>
+    </div>
+
+    <div id="customAreaWrap" style="display:none">
+      <label for="customArea" id="lblCustomArea"></label>
+      <input id="customArea" type="text">
+    </div>
+
+    <div id="customSubareaWrap" style="display:none">
+      <label for="customSubarea" id="lblCustomSubarea"></label>
+      <input id="customSubarea" type="text">
+    </div>
+
+    <label for="pergunta" id="lblPergunta"></label>
+    <input id="pergunta" type="text">
+
+    <label for="resposta" id="lblResposta"></label>
+    <textarea id="resposta" rows="3"></textarea>
+
+    <label for="auditor" id="lblAuditor"></label>
+    <input id="auditor" type="text">
+
+    <button type="button" class="btn-secondary" id="btnToggleEditor"></button>
+    <section id="editor" aria-label="Editor">
+      <label for="texto" id="lblTexto"></label>
+      <textarea id="texto" rows="10"></textarea>
+      <div class="hist-btns">
+        <button type="button" class="btn-secondary" id="btnBack"></button>
+        <button type="button" class="btn-secondary" id="btnFwd"></button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="btnPending"></button>
+      <button type="button" class="btn-certify" id="btnCertify"></button>
+      <button type="button" class="btn-revoke" id="btnRevoke"></button>
+    </div>
+
+    <div class="download-row">
+      <button type="button" class="btn-secondary" id="btnDlXml" disabled></button>
+      <button type="button" class="btn-secondary" id="btnDlJson" disabled></button>
+    </div>
+
+    <label for="saida" id="lblSaida"></label>
+    <pre id="saida" class="output-box" aria-live="polite"></pre>
+  </main>
+
+  <script>
+    const TAXONOMIA = {
+      medicine: {
+        en: "Medicine", pt: "Medicina",
+        subs: [
+          { id: "general", en: "General Medicine / Clinical", pt: "Clínica Geral" },
+          { id: "molecular", en: "Molecular Medicine", pt: "Medicina Molecular" },
+          { id: "cardiology", en: "Cardiology", pt: "Cardiologia" },
+          { id: "neurology", en: "Neurology", pt: "Neurologia" },
+          { id: "pharmacology", en: "Pharmacology", pt: "Farmacologia" },
+          { id: "surgery", en: "Surgery", pt: "Cirurgia" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      engineering: {
+        en: "Engineering", pt: "Engenharia",
+        subs: [
+          { id: "electronics", en: "Electronics Engineering", pt: "Engenharia Eletrônica" },
+          { id: "software", en: "Software Engineering", pt: "Engenharia de Software" },
+          { id: "mechanical", en: "Mechanical Engineering", pt: "Engenharia Mecânica" },
+          { id: "electrical", en: "Electrical Engineering", pt: "Engenharia Elétrica" },
+          { id: "automation", en: "Control & Automation", pt: "Controle e Automação" },
+          { id: "civil", en: "Civil Engineering", pt: "Engenharia Civil" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      science: {
+        en: "Science", pt: "Ciências",
+        subs: [
+          { id: "physics", en: "Physics", pt: "Física" },
+          { id: "chemistry", en: "Chemistry", pt: "Química" },
+          { id: "biology", en: "Biology", pt: "Biologia" },
+          { id: "astronomy", en: "Astronomy", pt: "Astronomia" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      mathematics: {
+        en: "Mathematics", pt: "Matemática",
+        subs: [
+          { id: "algebra", en: "Algebra & Number Theory", pt: "Álgebra e Teoria dos Números" },
+          { id: "calculus", en: "Calculus & Analysis", pt: "Cálculo e Análise" },
+          { id: "statistics", en: "Probability & Statistics", pt: "Probabilidade e Estatística" },
+          { id: "discrete", en: "Discrete Mathematics", pt: "Matemática Discreta" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      computing: {
+        en: "Computing & AI", pt: "Computação e IA",
+        subs: [
+          { id: "systems", en: "Systems & Firmware", pt: "Sistemas e Firmware" },
+          { id: "networks", en: "Networks & Protocols", pt: "Redes e Protocolos" },
+          { id: "security", en: "Cybersecurity", pt: "Segurança da Informação" },
+          { id: "ai_ml", en: "AI & Machine Learning", pt: "IA e Aprendizado de Máquina" },
+          { id: "databases", en: "Databases", pt: "Bancos de Dados" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      law: {
+        en: "Law", pt: "Direito",
+        subs: [
+          { id: "civil", en: "Civil Law", pt: "Direito Civil" },
+          { id: "criminal", en: "Criminal Law", pt: "Direito Penal" },
+          { id: "digital", en: "Digital & Tech Law", pt: "Direito Digital" },
+          { id: "tax", en: "Tax Law", pt: "Direito Tributário" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      economics: {
+        en: "Economics & Business", pt: "Economia e Negócios",
+        subs: [
+          { id: "macro", en: "Macroeconomics", pt: "Macroeconomia" },
+          { id: "finance", en: "Finance & Accounting", pt: "Finanças e Contabilidade" },
+          { id: "management", en: "Management", pt: "Gestão" },
+          { id: "other", en: "Other (specify)", pt: "Outra (especificar)" }
+        ]
+      },
+      other: {
+        en: "Other Area (specify)", pt: "Outra Área (especificar)",
+        subs: [
+          { id: "other", en: "Specify subarea", pt: "Especificar subárea" }
+        ]
+      }
+    };
+
+    const I18N = {
+      en: {
+        title: "QI Certification",
+        intro: "Each expert in their own square: propose, review, merge, commit.",
+        area: "Main Area",
+        subarea: "Subarea / Specialty",
+        customArea: "Custom Area",
+        customAreaPh: "e.g., agronomy",
+        customSubarea: "Custom Subarea",
+        customSubareaPh: "e.g., molecular oncology",
+        pergunta: "Question",
+        perguntaPh: "What is fever?",
+        resposta: "Answer",
+        auditor: "Auditor (GitHub account)",
+        auditorPh: "@username",
+        openEditor: "Open editor",
+        closeEditor: "Close editor",
+        texto: "Detailed notes / references",
+        textoPh: "Write...",
+        back: "← Back",
+        fwd: "Forward →",
+        pending: "Teach (pending)",
+        certify: "Certify with my name",
+        revoke: "Revoke",
+        dlXml: "Download XML",
+        dlJson: "Download JSON",
+        output: "Generated record preview (ready for PR / merge)"
+      },
+      pt: {
+        title: "QI Certification — Auditoria",
+        intro: "Cada um no seu quadrado: propõe, revisa, faz merge e consolida no commit.",
+        area: "Área Principal",
+        subarea: "Subárea / Especialidade",
+        customArea: "Qual área?",
+        customAreaPh: "ex.: agronomia",
+        customSubarea: "Qual subárea?",
+        customSubareaPh: "ex.: oncologia molecular",
+        pergunta: "Pergunta",
+        perguntaPh: "O que é febre?",
+        resposta: "Resposta",
+        auditor: "Auditor (conta GitHub)",
+        auditorPh: "@usuario",
+        openEditor: "Abrir editor",
+        closeEditor: "Fechar editor",
+        texto: "Notas detalhadas / referências",
+        textoPh: "Escreva...",
+        back: "← Voltar",
+        fwd: "Avançar →",
+        pending: "Ensinar (pendente)",
+        certify: "Certificar com meu nome",
+        revoke: "Revogar",
+        dlXml: "Baixar XML",
+        dlJson: "Baixar JSON",
+        output: "Prévia do registro gerado (pronto para PR / merge)"
+      }
+    };
+
+    let lang = "en";
+    let ultimoRegistro = null;
+    const pilha = [""];
+    let pos = 0;
+
+    const el = id => document.getElementById(id);
+
+    function popularAreas() {
+      const prev = el("area").value || "medicine";
+      el("area").innerHTML = "";
+      Object.entries(TAXONOMIA).forEach(([key, val]) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = val[lang];
+        el("area").appendChild(opt);
+      });
+      el("area").value = TAXONOMIA[prev] ? prev : "medicine";
+      popularSubareas();
+    }
+
+    function popularSubareas() {
+      const areaKey = el("area").value;
+      const prevSub = el("subarea").value;
+      el("subarea").innerHTML = "";
+      const subs = TAXONOMIA[areaKey].subs;
+      subs.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s[lang];
+        el("subarea").appendChild(opt);
+      });
+      if (subs.some(s => s.id === prevSub)) {
+        el("subarea").value = prevSub;
+      }
+      atualizarCamposCustom();
+    }
+
+    function atualizarCamposCustom() {
+      el("customAreaWrap").style.display = el("area").value === "other" ? "block" : "none";
+      el("customSubareaWrap").style.display =
+        (el("subarea").value === "other" || el("area").value === "other") ? "block" : "none";
+    }
+
+    function aplicarIdioma() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.title = t.title;
+      el("intro").textContent = t.intro;
+      el("lblArea").textContent = t.area;
+      el("lblSubarea").textContent = t.subarea;
+      el("lblCustomArea").textContent = t.customArea;
+      el("customArea").placeholder = t.customAreaPh;
+      el("lblCustomSubarea").textContent = t.customSubarea;
+      el("customSubarea").placeholder = t.customSubareaPh;
+      el("lblPergunta").textContent = t.pergunta;
+      el("pergunta").placeholder = t.perguntaPh;
+      el("lblResposta").textContent = t.resposta;
+      el("lblAuditor").textContent = t.auditor;
+      el("auditor").placeholder = t.auditorPh;
+      el("btnToggleEditor").textContent = el("editor").style.display === "block" ? t.closeEditor : t.openEditor;
+      el("lblTexto").textContent = t.texto;
+      el("texto").placeholder = t.textoPh;
+      el("btnBack").textContent = t.back;
+      el("btnFwd").textContent = t.fwd;
+      el("btnPending").textContent = t.pending;
+      el("btnCertify").textContent = t.certify;
+      el("btnRevoke").textContent = t.revoke;
+      el("btnDlXml").textContent = t.dlXml;
+      el("btnDlJson").textContent = t.dlJson;
+      el("lblSaida").textContent = t.output;
+      popularAreas();
+    }
+
+    function slug(str) {
+      return (str || "item")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "item";
+    }
+
+    function escXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function gerarId(area, subarea) {
+      const d = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+      const rand = Math.random().toString(36).slice(2, 6);
+      return `${slug(area)}-${slug(subarea)}-${d}-${rand}`;
+    }
+
+    function montarRegistro(estado) {
+      const areaFinal = el("area").value === "other"
+        ? slug(el("customArea").value.trim() || "other")
+        : el("area").value;
+      const subFinal = (el("subarea").value === "other" || el("area").value === "other")
+        ? slug(el("customSubarea").value.trim() || "general")
+        : el("subarea").value;
+
+      return {
+        id: gerarId(areaFinal, subFinal),
+        timestamp: new Date().toISOString(),
+        estado,
+        area: areaFinal,
+        subarea: subFinal,
+        pergunta: el("pergunta").value.trim(),
+        resposta: el("resposta").value.trim(),
+        notas: el("texto").value.trim(),
+        auditor_declarado: el("auditor").value.trim()
+      };
+    }
+
+    function paraXml(r) {
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<registro id="${escXml(r.id)}" estado="${escXml(r.estado)}" timestamp="${escXml(r.timestamp)}">
+  <area>${escXml(r.area)}</area>
+  <subarea>${escXml(r.subarea)}</subarea>
+  <pergunta>${escXml(r.pergunta)}</pergunta>
+  <resposta>${escXml(r.resposta)}</resposta>
+  <notas>${escXml(r.notas)}</notas>
+  <auditor_declarado>${escXml(r.auditor_declarado)}</auditor_declarado>
+</registro>
+`;
+    }
+
+    function acao(estado) {
+      ultimoRegistro = montarRegistro(estado);
+      el("saida").textContent = JSON.stringify(ultimoRegistro, null, 2);
+      el("btnDlXml").disabled = false;
+      el("btnDlJson").disabled = false;
+    }
+
+    function baixar(conteudo, nome, mime) {
+      const blob = new Blob([conteudo], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = nome;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function atualizarBotoesHist() {
+      el("btnBack").disabled = pos <= 0;
+      el("btnFwd").disabled = pos >= pilha.length - 1;
+    }
+
+    el("btnLang").onclick = () => {
+      lang = lang === "en" ? "pt" : "en";
+      aplicarIdioma();
+    };
+    el("area").onchange = popularSubareas;
+    el("subarea").onchange = atualizarCamposCustom;
+    el("btnToggleEditor").onclick = () => {
+      const open = el("editor").style.display === "block";
+      el("editor").style.display = open ? "none" : "block";
+      el("btnToggleEditor").textContent = open ? I18N[lang].openEditor : I18N[lang].closeEditor;
+    };
+    el("texto").oninput = () => {
+      pilha.splice(pos + 1);
+      pilha.push(el("texto").value);
+      pos = pilha.length - 1;
+      atualizarBotoesHist();
+    };
+    el("btnBack").onclick = () => {
+      if (pos > 0) { pos--; el("texto").value = pilha[pos]; atualizarBotoesHist(); }
+    };
+    el("btnFwd").onclick = () => {
+      if (pos < pilha.length - 1) { pos++; el("texto").value = pilha[pos]; atualizarBotoesHist(); }
+    };
+    el("btnPending").onclick = () => acao("pending");
+    el("btnCertify").onclick = () => acao("certified");
+    el("btnRevoke").onclick = () => acao("revoked");
+    el("btnDlXml").onclick = () => {
+      if (!ultimoRegistro) return;
+      baixar(paraXml(ultimoRegistro), `${ultimoRegistro.id}.xml`, "application/xml");
+    };
+    el("btnDlJson").onclick = () => {
+      if (!ultimoRegistro) return;
+      baixar(JSON.stringify(ultimoRegistro, null, 2), `${ultimoRegistro.id}.json`, "application/json");
+    };
+
+    aplicarIdioma();
+    atualizarBotoesHist();
+  </script>
+</body>
+</html>
